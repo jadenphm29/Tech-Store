@@ -1,0 +1,19 @@
+name: "Documentation Task (docs)"
+description: Tạo hoặc cập nhật tài liệu trong thư mục docs/
+title: "[docs]: "
+labels: ["docs", "status/triage"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Đường dẫn tài liệu liên quan
+      placeholder: docs/02-architecture/sad.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Nội dung cần bổ sung / chỉnh sửa
+    validations:
+      required: true

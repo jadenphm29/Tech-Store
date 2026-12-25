@@ -1,0 +1,42 @@
+name: "Bug Report (fix)"
+description: Báo cáo lỗi trong ứng dụng Tech-Store
+title: "[fix]: "
+labels: ["fix", "status/triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Phân hệ liên quan (Area)
+      options:
+        - area/backend
+        - area/frontend
+        - area/database
+        - area/auth
+        - area/infra
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi
+      description: Mô tả rõ lỗi đang xảy ra và kết quả mong muốn.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện (Steps to Reproduce)
+      placeholder: |
+        1. Đi tới '...'
+        2. Nhấn vào '...'
+        3. Lỗi xuất hiện: '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Stacktrace / Logs / Ảnh chụp màn hình
+      render: shell
