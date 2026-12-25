@@ -1,0 +1,36 @@
+name: "Feature Request (feat)"
+description: Đề xuất hoặc tạo task tính năng mới
+title: "[feat]: "
+labels: ["feat", "status/triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Phân hệ chính
+      options:
+        - area/backend
+        - area/frontend
+        - area/database
+        - area/auth
+        - area/infra
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả tính năng
+      description: Tính năng này giải quyết vấn đề gì và hoạt động ra sao?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí hoàn thành (Acceptance Criteria)
+      placeholder: |
+        - [ ] API / Controller hoạt động đúng
+        - [ ] Giao diện Thymeleaf hiển thị đầy đủ
+        - [ ] Có unit/integration test đi kèm
+    validations:
+      required: true

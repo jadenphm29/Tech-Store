@@ -1,0 +1,46 @@
+# ==============================================================================
+# Auto-labeling rules for Pull Requests (actions/labeler@v5)
+# ==============================================================================
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "*.md"
+
+area/backend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/main/java/**"
+
+area/frontend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/main/resources/templates/**"
+          - "src/main/resources/static/**"
+
+area/database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/main/java/**/entity/**"
+          - "src/main/java/**/model/**"
+          - "src/main/java/**/repository/**"
+          - "src/main/resources/db/**"
+
+test:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/test/**"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - "Dockerfile*"
+          - "docker-compose*.yml"
+
+chore/dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "pom.xml"
+          - ".mvn/**"

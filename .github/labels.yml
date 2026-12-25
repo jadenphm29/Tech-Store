@@ -1,0 +1,124 @@
+# ==============================================================================
+# Tech-Store GitHub Labels Configuration
+# Synced automatically via .github/workflows/sync-labels.yml
+# ==============================================================================
+
+# --- Type / Category (feat/, fix/, docs/, ...) ---
+- name: "feat"
+  color: "0E8A16"
+  description: "Tính năng mới (New feature)"
+
+- name: "feat/api"
+  color: "1D76DB"
+  description: "Tính năng mới ở tầng REST API / Controller"
+
+- name: "feat/ui"
+  color: "5319E7"
+  description: "Tính năng mới ở giao diện Thymeleaf / Frontend"
+
+- name: "feat/db"
+  color: "006B75"
+  description: "Thay đổi hoặc bổ sung schema / entity / migration"
+
+- name: "fix"
+  color: "D73A4A"
+  description: "Sửa lỗi (Bug fix)"
+
+- name: "fix/security"
+  color: "B60205"
+  description: "Sửa lỗi bảo mật hoặc phân quyền (Spring Security)"
+
+- name: "fix/ui"
+  color: "E99695"
+  description: "Sửa lỗi giao diện, layout hoặc validation hiển thị"
+
+- name: "fix/hotfix"
+  color: "FF0000"
+  description: "Sửa lỗi khẩn cấp trên môi trường production"
+
+- name: "docs"
+  color: "0075CA"
+  description: "Cập nhật tài liệu dự án (docs/, README)"
+
+- name: "refactor"
+  color: "FBCA04"
+  description: "Tái cấu trúc code, không thay đổi hành vi"
+
+- name: "perf"
+  color: "FEF2C0"
+  description: "Tối ưu hiệu năng, truy vấn DB hoặc caching"
+
+- name: "test"
+  color: "BFD4F2"
+  description: "Bổ sung hoặc cập nhật Unit / Integration / UAT test"
+
+- name: "ci"
+  color: "2B3137"
+  description: "Cấu hình GitHub Actions, CI/CD, Docker"
+
+- name: "chore"
+  color: "EDEDED"
+  description: "Công việc bảo trì, dọn dẹp, cấu hình dự án"
+
+- name: "chore/dependencies"
+  color: "0366D6"
+  description: "Cập nhật thư viện trong pom.xml / Maven"
+
+# --- Area / Module ---
+- name: "area/backend"
+  color: "1D76DB"
+  description: "Liên quan đến Java / Spring Boot backend"
+
+- name: "area/frontend"
+  color: "C2E0C6"
+  description: "Liên quan đến Thymeleaf, HTML, CSS, JS"
+
+- name: "area/database"
+  color: "0052CC"
+  description: "Liên quan đến MySQL / PostgreSQL / JPA"
+
+- name: "area/auth"
+  color: "D93F0B"
+  description: "Xác thực, phân quyền, tài khoản người dùng"
+
+- name: "area/infra"
+  color: "5319E7"
+  description: "Hạ tầng, Docker, Kubernetes, deployment"
+
+# --- Priority ---
+- name: "priority/critical"
+  color: "B60205"
+  description: "Mức độ khẩn cấp, cần xử lý ngay"
+
+- name: "priority/high"
+  color: "D93F0B"
+  description: "Ưu tiên cao"
+
+- name: "priority/medium"
+  color: "FBCA04"
+  description: "Ưu tiên trung bình"
+
+- name: "priority/low"
+  color: "0E8A16"
+  description: "Ưu tiên thấp"
+
+# --- Status ---
+- name: "status/triage"
+  color: "D876E3"
+  description: "Mới tạo, đang chờ phân loại"
+
+- name: "status/in-progress"
+  color: "1D76DB"
+  description: "Đang được thực hiện"
+
+- name: "status/blocked"
+  color: "B60205"
+  description: "Đang bị chặn bởi vấn đề hoặc task khác"
+
+- name: "status/ready-for-review"
+  color: "0E8A16"
+  description: "Đã xong, sẵn sàng để review"
+
+- name: "status/wontfix"
+  color: "FFFFFF"
+  description: "Không thực hiện / không phải lỗi"

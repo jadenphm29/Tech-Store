@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bộ tài liệu dự án (Docs)
+    url: https://github.com/jadenphm29/Tech-Store/tree/main/docs
+    about: Xem tài liệu kiến trúc, PRD, UAT và hướng dẫn tại thư mục docs/.

@@ -1,0 +1,6 @@
+# Default owner for all files in the repository
+* @jadenphm29
+
+# Documentation & CI
+/docs/ @jadenphm29
+/.github/ @jadenphm29
