@@ -86,3 +86,44 @@ Tài liệu tổng hợp các quy chuẩn, nguyên tắc bố cục và thực h
 - [ ] Các ranh giới mạng (**VPC, Public/Private Subnet, Security Group**) đã được đóng khung rõ ràng chưa?
 - [ ] Đường nối đã phân biệt rõ **nét liền (sync)** / **nét đứt (async/monitoring)** và ghi **Protocol/Port** chưa?
 - [ ] Đã loại bỏ các đường cắt chéo không cần thiết và đảm bảo đúng mức độ chi tiết cho đối tượng người đọc chưa?
+
+---
+
+## 8. Sơ đồ tham chiếu TekoX (Áp dụng quy chuẩn)
+
+> **Title:** TekoX Multi-tenant ERP & E-commerce — High-Level Infra Overview | **Environment:** Production Target | **Version:** v1.0 (`2026-12-26`)  
+> **Legend:** Nét liền (`───►`) = Đồng bộ (Sync HTTPS/TCP) | Nét đứt (`- - -►`) = Bất đồng bộ (Async Webhook / TTL / AI Pipeline)
+
+```mermaid
+flowchart LR
+    subgraph External["External / Users"]
+        U["Guest / Customer / Staff"]
+        ExtWeb["External E-commerce Web"]
+    end
+
+    subgraph Edge["Edge & Ingress"]
+        GW["Ingress / API Gateway<br/>TLS :443 · Rate Limit · HMAC-SHA256"]
+    end
+
+    subgraph Compute["Compute Tier (Private Subnet)"]
+        App["TekoX ERP Core (Spring Boot)<br/>Multi-tenant · RBAC · Idempotency · 15m TTL"]
+        AI["AI & Document Service<br/>Agent · PyMuPDF · OCR · RAG"]
+        Worker["Scheduler & Webhook Worker<br/>15m Expire · Retry Backoff"]
+    end
+
+    subgraph Data["Data & Storage Tier (Isolated Subnet)"]
+        DB[("PostgreSQL / MySQL<br/>tenant_id · Row Lock · Audit Log")]
+        Redis[("Redis<br/>15m Cart/Order TTL · Idempotency")]
+        Obj[("Object Storage<br/>Invoices · Product Images")]
+    end
+
+    U -- "HTTPS :443" --> GW
+    ExtWeb -- "HTTPS :443 (API Key + HMAC)" --> GW
+    GW --> App
+    App -- "TCP :5432 / :3306" --> DB
+    App -- "TCP :6379" --> Redis
+    App -. "Async / HTTP" .-> AI
+    AI -. "Read/Write" .-> Obj
+    Worker -- "Release 15m" --> DB
+    Worker -. "Webhook (HMAC-SHA256)" .-> ExtWeb
+```
