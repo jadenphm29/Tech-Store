@@ -1,8 +1,17 @@
-# Bộ tài liệu dự án (Docs)
+# Bộ tài liệu dự án TekoX (Docs)
 
 Cấu trúc thư mục tài liệu được thiết kế theo form chuẩn (không bao gồm tài liệu AI Log).
 
-## Cấu trúc thư mục
+## Tài liệu tổng quan & Tham chiếu kỹ thuật (`docs/`)
+- [Project Overview](PROJECT_OVERVIEW.md) — Tổng quan nền tảng TekoX (Multi-tenant ERP & E-commerce)
+- [Requirements](REQUIREMENTS.md) — Yêu cầu chức năng theo 7 vai trò & quy tắc nghiệp vụ
+- [Tech Stack](TECH_STACK.md) — Công nghệ Backend, Frontend, Database, Cache, AI/OCR & Hạ tầng
+- [Database Design](DATABASE_DESIGN.md) — Thiết kế CSDL Multi-tenant & sơ đồ ERD
+- [API Address Standards](API_ADDRESS_STANDARDS.md) — Quy chuẩn URL/URI, route theo vai trò, `HMAC-SHA256` & `Idempotency-Key`
+- [Infra Diagram Standards](INFRA_DIAGRAM_STANDARDS.md) — Quy chuẩn vẽ sơ đồ hạ tầng & sơ đồ tham chiếu TekoX
+- [Learning Roadmap (Obsidian)](LEARNING_ROADMAP_OBSIDIAN.md) — Lộ trình triển khai Backend, PostgreSQL, Docker & Kubernetes
+
+## Cấu trúc thư mục chi tiết
 
 ### 01. Product (`01-product/`)
 - [Brief](01-product/brief.md)

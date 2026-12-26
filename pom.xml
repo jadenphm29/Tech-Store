@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.techstore</groupId>
-	<artifactId>tech-store</artifactId>
+	<artifactId>TekoX</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
