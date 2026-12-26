@@ -1,7 +1,7 @@
 ---
-title: "Tech-Store — Lộ trình Java Backend, Docker CLI, PostgreSQL & Kubernetes (Thủ công)"
+title: "TekoX — Lộ trình Java Backend, Docker CLI, PostgreSQL & Kubernetes (Thủ công)"
 aliases:
-  - Tech-Store Learning Roadmap
+  - TekoX Learning Roadmap
   - Java Backend Roadmap
 tags:
   - java
@@ -13,7 +13,7 @@ tags:
   - kubernetes
   - k8s
   - backend-roadmap
-  - tech-store
+  - tekox
 status: in-progress
 created: 2026-12-25
 stack:
@@ -22,21 +22,23 @@ stack:
   - Spring Security 6
   - Spring Data JPA
   - PostgreSQL 16
+  - Redis
   - Docker CLI
   - Kubernetes (kubectl)
 ---
 
-# 🚀 Tech-Store — Lộ Trình Học Java Backend & Hạ Tầng Thủ Công
+# 🚀 TekoX — Lộ Trình Học Java Backend & Hạ Tầng Thủ Công
 
 > [!abstract] Mục tiêu tổng quan
-> Xây dựng dự án e-commerce **Tech-Store** từ mức cơ bản hiện tại lên chuẩn **Production**, thực hành **100% thủ công** qua CLI và code thuần để hiểu sâu bản chất:
-> - **Backend:** Java 27, Spring Boot 4.1.2, Spring MVC, Spring Data JPA, Spring Security (JWT), RESTful API.
-> - **Database:** Chuyển từ MySQL sang **PostgreSQL** + **Flyway Migration**.
+> Xây dựng nền tảng **TekoX (Multi-tenant ERP & E-commerce)** từ mức cơ bản hiện tại lên chuẩn **Production**, thực hành **100% thủ công** qua CLI và code thuần để hiểu sâu bản chất:
+> - **Backend:** Java 27, Spring Boot 4.1.2, Spring MVC, Spring Data JPA, Spring Security (JWT + RBAC 7 vai trò + `HMAC-SHA256`), RESTful API, `Idempotency-Key`, giữ chỗ/hết hạn `15 phút`.
+> - **Database & Cache:** Chuyển từ MySQL sang **PostgreSQL** + **Flyway Migration** + **Redis** (TTL 15 phút & Idempotency).
+> - **AI & Document Pipeline:** Kết nối AI Agent (CSKH, RAG, tìm ảnh) và Document Router (`PyMuPDF` / `OCR`).
 > - **Infra & Orchestration:** Dùng **Docker CLI thủ công** (network, volume, `docker run`, `docker exec`, multi-stage `Dockerfile`) và **Kubernetes (`kubectl`) thủ công** (`Deployment`, `StatefulSet`, `Service`, `Ingress`, `ConfigMap`, `Secret`, `HPA`).
 
 ---
 
-## 📊 1. Kiểm kê hiện trạng dự án (`Tech-Store`)
+## 📊 1. Kiểm kê hiện trạng dự án (`TekoX`)
 
 ### Công nghệ đã có (`pom.xml`)
 - [x] **Java 27** & **Spring Boot 4.1.2** (`Maven`)
@@ -48,7 +50,7 @@ stack:
 - [ ] **PostgreSQL Driver** *(hiện đang dùng `mysql-connector-j` ở port `3307`)*
 
 ### Source Code & Docs hiện có
-- **Entities (`4/15` bảng):** `User`, `Role`, `Category`, `Brand` *(còn thiếu 11 bảng theo `docs/DATABASE_DESIGN.md`)*.
+- **Entities (`4` bảng nền):** `User`, `Role`, `Category`, `Brand` *(cần mở rộng đầy đủ sang mô hình Multi-tenant ERP + E-commerce theo `docs/DATABASE_DESIGN.md`: `tenants`, `branches`, `branch_inventories`, `inventory_reservations`, `idempotency_keys`, `import_invoices`, `warranties`, `chat_sessions`, `audit_logs`,...)*.
 - **Controllers:** `AuthController`, `UserApiController`, `CategoryApiController`.
 - **Docs (`docs/`):** `PROJECT_OVERVIEW.md`, `REQUIREMENTS.md`, `TECH_STACK.md`, `DATABASE_DESIGN.md`.
 - **Lưu ý kỹ thuật:** `DATABASE_DESIGN.md` thiết kế ID là `BIGINT AUTO_INCREMENT`, nhưng Controller/Service hiện tại đang dùng `UUID`. Cần thống nhất khi chuyển sang PostgreSQL.
@@ -194,20 +196,21 @@ flowchart LR
   - Thêm `flyway-core` và `flyway-database-postgresql` vào `pom.xml`.
   - Đổi `spring.jpa.hibernate.ddl-auto=validate`.
   - Tự viết tay file SQL trong `src/main/resources/db/migration/`:
-    - `V1__init_users_roles.sql`
-    - `V2__init_catalog_tables.sql` (`categories`, `brands`, `products`, `product_variants`, `product_images`)
-    - `V3__init_order_tables.sql` (`carts`, `cart_items`, `addresses`, `orders`, `order_details`, `promotions`, `reviews`)
+    - `V1__init_tenants_users_roles.sql` (`tenants`, `tenant_api_keys`, `branches`, `suppliers`, `users`, `roles`, `user_roles`)
+    - `V2__init_catalog_inventory_tables.sql` (`categories`, `brands`, `products`, `product_variants`, `product_images`, `branch_inventories`, `inventory_reservations`)
+    - `V3__init_order_idempotency_tables.sql` (`carts`, `cart_items`, `addresses`, `orders`, `order_details`, `promotions`, `reviews`, `idempotency_keys`)
+    - `V4__init_ocr_warranty_chat_audit.sql` (`ocr_templates`, `import_invoices`, `warranties`, `chat_sessions`, `chat_messages`, `webhook_delivery_logs`, `audit_logs`)
 - [ ] **3.3. Spring Data JPA chuyên sâu**
-  - Thiết kế đủ 15 Entity theo `docs/DATABASE_DESIGN.md`.
+  - Thiết kế đầy đủ Entity theo `docs/DATABASE_DESIGN.md` (gắn `tenant_id` trên mọi bảng nghiệp vụ).
   - Hiểu và xử lý **N+1 Query Problem** bằng `@EntityGraph` hoặc `JOIN FETCH`.
   - Viết phân trang & lọc động bằng `Pageable` + `JpaSpecificationExecutor`.
-  - Áp dụng `@Transactional` cho luồng đặt hàng (kiểm tra tồn kho → trừ kho → tạo order snapshot → xóa giỏ hàng).
+  - Áp dụng `@Transactional` + khóa bi quan (`SELECT ... FOR UPDATE`) cho luồng giữ chỗ `15 phút` và đặt hàng (kiểm tra `Idempotency-Key` → khóa tồn kho chi nhánh → trừ kho → tạo order snapshot → xóa giỏ hàng).
 
 ---
 
 ### Phase 4: Spring Security & JWT Authentication
 > [!info] Trọng tâm
-> Bảo vệ REST API theo chuẩn Stateless, phân quyền rõ ràng giữa `ROLE_CUSTOMER` và `ROLE_ADMIN`.
+> Bảo vệ REST API theo chuẩn Stateless, phân quyền rõ ràng 7 vai trò (`ROLE_GUEST`, `ROLE_CUSTOMER`, `ROLE_CSKH`, `ROLE_WAREHOUSE_KEEPER`, `ROLE_ACCOUNTANT`, `ROLE_ADMIN`, `ROLE_SUPERADMIN`) và xác thực tích hợp `HMAC-SHA256`.
 
 - [ ] **4.1. Hiểu kiến trúc Spring Security**
   - `SecurityFilterChain`, `AuthenticationManager`, `UserDetailsService`, `PasswordEncoder`.
